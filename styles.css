@@ -1,0 +1,299 @@
+/* ---------- GLOBAL RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    font-family: "Inter", sans-serif;
+    color: white;
+    padding: 40px 0;
+}
+
+/* ---------- UNIVERSAL CONTAINERS ---------- */
+.container, .success-container {
+    width: 70%;
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 45px;
+    background: #111;
+    border: 1px solid #202020;
+    box-shadow: 0px 0px 35px rgba(0, 255, 150, 0.12);
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.container:hover, .success-container:hover {
+    border-color: #00ff91;
+    box-shadow: 0px 0px 40px rgba(0, 255, 150, 0.25);
+}
+
+/* ---------- HEADINGS ---------- */
+h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #bfbfbf;
+    margin-bottom: 25px;
+}
+
+/* ---------- FORM ELEMENTS ---------- */
+label {
+    display: block;
+    text-align: left;
+    margin: 20px 0 8px;
+    color: #dcdcdc;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.25s;
+}
+
+input:focus, textarea:focus {
+    border-color: #00ff91;
+    box-shadow: 0px 0px 8px rgba(0,255,150,0.3);
+}
+
+textarea {
+    height: 110px;
+}
+
+/* ---------- BUTTONS ---------- */
+button, .copy-btn, .delete-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+/* Primary Button */
+button {
+    background: #00ff91;
+    color: black;
+}
+
+button:hover {
+    background: #00e67f;
+}
+
+/* Copy Button */
+.copy-btn {
+    background: #00ff91;
+}
+
+.copy-btn:hover {
+    background: #00e67f;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: #ff0033;
+}
+
+.delete-btn:hover {
+    background: #cc002a;
+}
+
+/* ---------- FULLSCREEN LOADING OVERLAY ---------- */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+}
+
+.loading-overlay p {
+    margin-top: 14px;
+    color: #00ff91;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Animated loader circle */
+.loader-animation {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #00ff91;
+    border-top: 5px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.9s infinite linear;
+}
+
+
+/* ---------- LINKS ---------- */
+.dashboard-link, .return-btn, .new-btn {
+    display: inline-block;
+    margin-top: 22px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.dashboard-link, .return-btn {
+    color: #00ff91;
+}
+
+.dashboard-link:hover, .return-btn:hover {
+    color: white;
+}
+
+/* NEW Deployment CTA */
+.new-btn {
+    background: #00ff91;
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: #000;
+    transition: 0.3s;
+}
+
+.new-btn:hover {
+    background: #00e67f;
+}
+
+/* ---------- SUCCESS UI ---------- */
+.qr-image {
+    width: 200px;
+    margin-top: 25px;
+    filter: drop-shadow(0 0 15px #00ff91);
+}
+
+.scan-note {
+    margin-top: 10px;
+    color: #bfbfbf;
+    font-size: 14px;
+}
+
+/* ---------- DASHBOARD ---------- */
+.dashboard-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 100px auto;
+    text-align: left;
+}
+
+.dashboard-container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+/* Dashboard Card Style */
+.card {
+    background: #111;
+    border: 1px solid #1f1f1f;
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.25s;
+    min-height: 180px;
+}
+
+.card:hover {
+    border-color: #00ff91;
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(0,255,150,0.25);
+}
+
+.card h2 {
+    font-size: 20px;
+    color: white;
+}
+
+.card .url a {
+    color: #00ff91;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.card .desc {
+    margin-top: 7px;
+    font-size: 14px;
+    color: #c2c2c2;
+}
+
+.card .time {
+    margin-top: 7px;
+    font-size: 13px;
+    color: #888;
+}
+
+/* Status Tags */
+.status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status.active { background: rgba(0,255,91,0.25); color: #00ff91; }
+.status.deleted { background: rgba(255,0,55,0.25); color: #ff4b4b; }
+
+/* Dashboard buttons row */
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.copy-small {
+    flex: 1;
+    padding: 10px;
+    background: #00ff91;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.delete-small {
+    flex: 1;
+    padding: 10px;
+    background: #ff0033;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.empty {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 15px;
+    color: #aaa;
+}

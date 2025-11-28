@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deployment Complete</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert("🔗 Link Copied!");
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="success-container">
+
+    <h1>🎉 Deployment Successful</h1>
+    <p class="subtitle">Your site is live and ready to share.</p>
+
+    <p class="url"><a href="{{ deployment_url }}" target="_blank">{{ deployment_url }}</a></p>
+
+    {% if description %}
+    <p class="desc">📝 {{ description }}</p>
+    {% endif %}
+
+    <button class="copy-btn" onclick="copyToClipboard('{{ deployment_url }}')">📋 Copy Link</button>
+
+    {% if qr_code %}
+    <img class="qr-image" src="data:image/png;base64,{{ qr_code }}">
+    <p class="scan-note">📱 Scan to open</p>
+    {% endif %}
+
+    <a href="/dashboard" class="return-btn">📊 Go to Dashboard</a>
+
+</div>
+
+</body>
+</html>

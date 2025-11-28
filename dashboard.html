@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - XEN Deploy</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script>
+        function copyLink(url) {
+            navigator.clipboard.writeText(url);
+            alert("🔗 Copied!");
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>📊 Deployments</h1>
+    <p class="subtitle">Your deployed websites with Vercel.</p>
+
+    <a href="/" class="new-btn">➕ New Deployment</a>
+
+    <div class="grid">
+
+        {% for item in deployments %}
+        <div class="card">
+
+            <h2>{{ item[1] }}</h2>
+            <p class="url"><a href="{{ item[2] }}" target="_blank">{{ item[2] }}</a></p>
+
+            <p class="desc">{{ item[3] or "No description." }}</p>
+            <p class="time">📅 {{ item[4] }}</p>
+
+            {% if item[5] == "active" %}
+            <span class="status active">🟢 Active</span>
+            {% else %}
+            <span class="status deleted">🔴 Deleted</span>
+            {% endif %}
+
+            <div class="actions">
+                <button onclick="copyLink('{{ item[2] }}')" class="copy-small">📋 Copy</button>
+
+                {% if item[5] == "active" %}
+                <form method="POST" action="/delete">
+                    <input type="hidden" name="shortname" value="{{ item[1] }}">
+                    <button class="delete-small">🗑 Delete</button>
+                </form>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+
+        {% if not deployments %}
+        <p class="empty">🚀 No deployments yet. Create one!</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
